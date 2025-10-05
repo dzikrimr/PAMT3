@@ -17,7 +17,8 @@ import com.example.pamt3.viewmodel.RegisterViewModel
 
 @Composable
 fun RegisterMahasiswa(
-    viewModel: RegisterViewModel = viewModel()
+    viewModel: RegisterViewModel = viewModel(),
+    onRegisterSuccess: (String, String, String, String) -> Unit = { _, _, _, _ -> }
 ) {
     Column(
         modifier = Modifier
@@ -28,31 +29,15 @@ fun RegisterMahasiswa(
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            if (viewModel.displayedNim.value != null) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text("Data Terdaftar:", fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text("NIM: ${viewModel.displayedNim.value}", fontSize = 16.sp)
-                    Text("Nama: ${viewModel.displayedNama.value}", fontSize = 16.sp)
-                    Text("Email: ${viewModel.displayedEmail.value}", fontSize = 16.sp)
-                    Text("Alamat: ${viewModel.displayedAlamat.value}", fontSize = 16.sp)
-                }
-            } else {
-                Text(
-                    "Halaman Registrasi",
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 24.dp),
-                    textAlign = TextAlign.Center
-                )
-            }
+            Text(
+                "Halaman Registrasi",
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 24.dp),
+                textAlign = TextAlign.Center
+            )
 
             OutlinedTextField(
                 value = viewModel.nim.value,
@@ -92,7 +77,11 @@ fun RegisterMahasiswa(
             Spacer(modifier = Modifier.height(16.dp))
 
             Button(
-                onClick = { viewModel.registerMahasiswa() },
+                onClick = {
+                    viewModel.registerMahasiswa { nim, nama, email, alamat ->
+                        onRegisterSuccess(nim, nama, email, alamat)
+                    }
+                },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Daftar")
